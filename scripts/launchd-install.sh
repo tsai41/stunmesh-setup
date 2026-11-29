@@ -24,7 +24,7 @@ _xml_escape() {
 
 _install() {
   local repo_root="$1" state_owner="$2" template tmp escaped_root escaped_owner
-  [[ -d "$repo_root" && -x "$repo_root/scripts/launchd.sh" ]] || {
+  [[ -d "$repo_root" && -x "$repo_root/scripts/launchd.sh" && -x "$repo_root/scripts/stunmesh-setup" ]] || {
     echo "✗ Invalid repo root: $repo_root" >&2
     return 1
   }

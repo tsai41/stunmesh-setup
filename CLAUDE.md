@@ -13,7 +13,7 @@ Wrapper scripts building a WireGuard P2P tunnel between machines using upstream 
 - `scripts/dht.sh` — DHT endpoint selection and health checks, sourced by others; never invokes Docker. `dht-local.sh` owns the explicit Docker lifecycle, `dht-mode.sh` persists the chosen endpoint
 - `scripts/peer.sh` — hub mode: `add-peer` / `remove-peer` / `peers` (alias `list-peers`)
 - `scripts/ssh.sh` — `connect` / `proxy` (SOCKS5 `ssh -D`) / `forward` (fzf-pick the peer's listening ports, `ssh -L` to the same local ports) / `play` (copy one peer file into `state/play/` and open it) / `setup` / `key` (macOS-only key login) / `teardown`. `PEER=<name>` picks a hub peer by name, not IP
-- `scripts/launchd.sh` / `launchd-install.sh` + `launchd/macos/` — macOS boot-time LaunchDaemon
+- `scripts/launchd.sh` / `launchd-install.sh` + `launchd/macos/` — macOS boot-time LaunchDaemon; the plist runs `scripts/stunmesh-setup`, which execs `launchd.sh run`, so System Settings lists the daemon as stunmesh-setup instead of bash
 - `scripts/update.sh` — downloads the latest verified stunmesh-go binary; restarts only the daemon when it is running
 - `scripts/status.sh`, `scripts/next.sh` — `make status`; `make next` prints the single next step from local state
 - `scripts/lib.sh` — shared: `STATE`, `OS`, `WG_CONF_NAME`, `WG_CONF`, `_wg_running`, `_stunmesh_pid`, `_install_stunmesh_go`; all scripts `cd` to repo root first

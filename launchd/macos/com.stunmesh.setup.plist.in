@@ -6,9 +6,7 @@
   <string>com.stunmesh.setup</string>
   <key>ProgramArguments</key>
   <array>
-    <string>/bin/bash</string>
-    <string>@REPO_ROOT@/scripts/launchd.sh</string>
-    <string>run</string>
+    <string>@REPO_ROOT@/scripts/stunmesh-setup</string>
   </array>
   <key>WorkingDirectory</key>
   <string>@REPO_ROOT@</string>

@@ -20,6 +20,8 @@ PLIST="$ROOT/launchd/macos/com.stunmesh.setup.plist.in"
 grep -q '<key>RunAtLoad</key>' "$PLIST" || { echo "plist does not start at load" >&2; exit 1; }
 grep -q '<key>KeepAlive</key>' "$PLIST" || { echo "plist does not supervise the service" >&2; exit 1; }
 grep -q '<key>ThrottleInterval</key>' "$PLIST" || { echo "plist has no restart throttle" >&2; exit 1; }
-grep -q '@REPO_ROOT@/scripts/launchd.sh' "$PLIST" || { echo "plist does not run the repo supervisor" >&2; exit 1; }
+grep -q '<string>@REPO_ROOT@/scripts/stunmesh-setup</string>' "$PLIST" || { echo "plist does not run the named supervisor entry" >&2; exit 1; }
+[[ -x "$ROOT/scripts/stunmesh-setup" ]] || { echo "missing named supervisor entry" >&2; exit 1; }
+grep -q 'launchd.sh" run' "$ROOT/scripts/stunmesh-setup" || { echo "named entry does not run the supervisor" >&2; exit 1; }
 
 echo "ok: macOS launchd entry points and template are present"
