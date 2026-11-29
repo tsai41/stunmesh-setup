@@ -24,4 +24,5 @@ grep -q '<string>@REPO_ROOT@/scripts/stunmesh-setup</string>' "$PLIST" || { echo
 [[ -x "$ROOT/scripts/stunmesh-setup" ]] || { echo "missing named supervisor entry" >&2; exit 1; }
 grep -q 'launchd.sh" run' "$ROOT/scripts/stunmesh-setup" || { echo "named entry does not run the supervisor" >&2; exit 1; }
 
+grep -q '<string>/opt/homebrew/bin:' "$PLIST" || { echo "plist PATH lacks Homebrew (wg-quick)" >&2; exit 1; }
 echo "ok: macOS launchd entry points and template are present"

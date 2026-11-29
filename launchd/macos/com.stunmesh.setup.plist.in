@@ -12,6 +12,9 @@
   <string>@REPO_ROOT@</string>
   <key>EnvironmentVariables</key>
   <dict>
+    <!-- launchd's default PATH lacks Homebrew, where wg-quick and wireguard-go live; without it start and stop cannot run them. -->
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
     <key>STUNMESH_STATE_OWNER</key>
     <string>@STATE_OWNER@</string>
   </dict>
