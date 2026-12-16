@@ -100,4 +100,4 @@ All under [`docs/`](docs/) — see its [index](docs/README.md) for the same list
 
 ## License
 
-Scripts are [MIT](LICENSE). stunmesh-go is GPL-2.0 (downloaded from upstream at setup, not bundled); OpenDHT is MIT.
+Scripts are [MIT](LICENSE). stunmesh-go is LGPL-3.0 (downloaded from upstream at setup, not bundled); OpenDHT is MIT.

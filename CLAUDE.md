@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Wrapper scripts building a WireGuard P2P tunnel between machines using upstream [stunmesh-go](https://github.com/tjjh89017/stunmesh-go) (GPL-2.0, downloaded as a release binary at setup — never vendored). The default is two machines (node A `10.66.0.1`, node B `10.66.0.2`); a node can also act as a hub reaching several peers (`make add-peer`, see `docs/hub.md`). Endpoints are exchanged over OpenDHT: the public Jami proxy (`dhtproxy3.jami.net`) by default, or a local docker `dhtnode` only when explicitly chosen (`make dht-local-up && make dht-use-local`) — `start.sh` never starts Docker on its own. Scripts are MIT. User-facing docs live in `docs/`, indexed by `docs/README.md`.
+Wrapper scripts building a WireGuard P2P tunnel between machines using upstream [stunmesh-go](https://github.com/tjjh89017/stunmesh-go) (LGPL-3.0, downloaded as a release binary at setup — never vendored). The default is two machines (node A `10.66.0.1`, node B `10.66.0.2`); a node can also act as a hub reaching several peers (`make add-peer`, see `docs/hub.md`). Endpoints are exchanged over OpenDHT: the public Jami proxy (`dhtproxy3.jami.net`) by default, or a local docker `dhtnode` only when explicitly chosen (`make dht-local-up && make dht-use-local`) — `start.sh` never starts Docker on its own. Scripts are MIT. User-facing docs live in `docs/`, indexed by `docs/README.md`.
 
 ## File map
 
