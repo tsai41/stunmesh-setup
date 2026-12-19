@@ -41,8 +41,7 @@ _install() {
   plutil -lint "$tmp" >/dev/null
   launchctl bootout "system/${LABEL}" >/dev/null 2>&1 || true
   # bootout returns before the old supervisor finishes its cleanup; bootstrapping meanwhile fails with error 5.
-  local i
-  for i in $(seq 1 60); do
+  for _ in $(seq 1 60); do
     launchctl print "system/${LABEL}" >/dev/null 2>&1 || break
     sleep 1
   done
