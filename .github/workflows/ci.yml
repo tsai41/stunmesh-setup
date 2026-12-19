@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  gates:
+    # Linux-only: make check needs `docker compose`, which GitHub's macOS runners lack.
+    # The tests stub `uname`, so they are not tied to the host OS.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: shellcheck version
+        run: shellcheck --version
+
+      - name: make check
+        run: make check
+
+      - name: make test
+        run: make test
