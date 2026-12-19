@@ -44,6 +44,9 @@ EOF
 for command in wireguard-go wg-quick; do
   cp "$TMP/bin/wg" "$TMP/bin/$command"
 done
+# lib.sh _sha256 calls shasum on Darwin and sha256sum elsewhere; the stub prints
+# its last argument, so the same body serves both call shapes.
+cp "$TMP/bin/shasum" "$TMP/bin/sha256sum"
 cat > "$TMP/bin/docker" <<EOF
 #!/usr/bin/env bash
 touch "$TMP/docker-called"
