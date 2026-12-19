@@ -29,6 +29,12 @@ _install() {
     return 1
   }
   id "$state_owner" >/dev/null 2>&1 || { echo "✗ Unknown state owner: $state_owner" >&2; return 1; }
+  # The make recipe already elevates; `sudo make launchd-install` makes $(id -un) root, which would
+  # chown state/config.yaml to root in start.sh and break later user-level make targets.
+  [[ "$(id -u "$state_owner")" -ne 0 ]] || {
+    echo "✗ State owner must not be root; run 'make launchd-install' without sudo." >&2
+    return 1
+  }
   template="$repo_root/launchd/macos/${LABEL}.plist.in"
   [[ -f "$template" ]] || { echo "✗ Missing plist template: $template" >&2; return 1; }
   escaped_root="$(printf '%s' "$repo_root" | _xml_escape)"
