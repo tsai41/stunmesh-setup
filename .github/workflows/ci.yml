@@ -19,5 +19,10 @@ jobs:
       - name: make check
         run: make check
 
+      - name: install expect
+        # setup_peer_ssh_user_test.sh drives setup.sh's prompt with expect, which
+        # ships with macOS but is absent from GitHub's Linux runners.
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq expect
+
       - name: make test
         run: make test

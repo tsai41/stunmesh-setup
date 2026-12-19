@@ -44,7 +44,7 @@ Each machine only needs the OTHER's public key before its own `make start`:
 
 ## Verify changes
 
-`make check` bundles the static gates (bash syntax, ShellCheck, `docker compose config`, whitespace) and needs `shellcheck` installed (`brew install shellcheck`). `make test` runs every `tests/*_test.sh` through `tests/run.sh`; each test is self-contained (fake `HOME`, copied scripts, stubbed `ssh`/`nc`/`fzf`/`open`) and never touches the real `state/` or tunnel. Run one directly:
+`make check` bundles the static gates (bash syntax, ShellCheck, `docker compose config`, whitespace) and needs `shellcheck` installed (`brew install shellcheck`). `make test` runs every `tests/*_test.sh` through `tests/run.sh`; each test is self-contained (fake `HOME`, copied scripts, stubbed `ssh`/`nc`/`fzf`/`open`) and never touches the real `state/` or tunnel. `setup_peer_ssh_user_test.sh` needs `expect` to drive the setup prompt — preinstalled on macOS, `apt-get install expect` elsewhere. Run one directly:
 
 ```bash
 bash tests/ssh_forward_test.sh
