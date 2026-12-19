@@ -44,12 +44,14 @@ Each machine only needs the OTHER's public key before its own `make start`:
 
 ## Verify changes
 
-`make check` bundles the static gates (bash syntax, ShellCheck, `docker compose config`, whitespace) and needs `shellcheck` installed (`brew install shellcheck`). `make test` runs every `tests/*_test.sh` through `tests/run.sh`; each test is self-contained (fake `HOME`, copied scripts, stubbed `ssh`/`nc`/`fzf`/`open`) and never touches the real `state/` or tunnel. `setup_peer_ssh_user_test.sh` needs `expect` to drive the setup prompt — preinstalled on macOS, `apt-get install expect` elsewhere. Run one directly:
+`make check` bundles the static gates (bash syntax, ShellCheck, `docker compose config`, whitespace) and needs `shellcheck` installed. Prefer `brew install shellcheck`, but on an Intel Mac or an older macOS Homebrew may have no bottle for it and will build GHC from source for hours — grab the official prebuilt binary instead (`shellcheck-v*.darwin.x86_64.tar.xz` from the shellcheck releases) and drop it in `/usr/local/bin`. `make test` runs every `tests/*_test.sh` through `tests/run.sh`; each test is self-contained (fake `HOME`, copied scripts, stubbed `ssh`/`nc`/`fzf`/`open`) and never touches the real `state/` or tunnel. `setup_peer_ssh_user_test.sh` needs `expect` to drive the setup prompt — preinstalled on macOS, `apt-get install expect` elsewhere. Run one directly:
 
 ```bash
 bash tests/ssh_forward_test.sh
 ```
 
 New `scripts/ssh.sh` subcommands follow the same shape: a `case "$ACTION"` branch, a `--flag` in the argument loop, a Makefile target passing the flag, and a test that stubs the external tools.
+
+CI (`.github/workflows/ci.yml`) enforces both gates on every push and PR: `make check` on Linux, because it needs `docker compose config`, and the suite on macOS, because it covers launchd, dynamic `utun` names and the macOS-only `make ssh-key`. Keep new tests runnable on macOS; do not assume the gate will catch a Linux-only break.
 
 Real tunnel verification needs both machines: `make start` on each, then ping across.
