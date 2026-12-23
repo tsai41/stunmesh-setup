@@ -10,6 +10,7 @@ Scripts only check and print install hints — they never install anything.
 
 - **macOS**: `wireguard-go`, `wireguard-tools`, `jq` via [Homebrew](https://brew.sh)
 - **Linux**: kernel >= 5.6 (older needs wireguard-dkms), `wireguard-tools`, `jq`, `curl`, `sha256sum`
+- **Android**: use the upstream client, not these scripts; see [remote desktop](docs/remote-desktop.md#add-an-android-peer).
 - **Optional**: Docker with the compose plugin — only if you explicitly choose the bundled local DHT
 
 **Two hard limits:** App Store WireGuard is sandboxed and unsupported (same as upstream); and if both machines sit behind symmetric NAT, hole punching cannot work at all — one side needs a different network.
@@ -75,6 +76,7 @@ make peers                   # every node this node is configured to reach, with
 make next                    # the single next step for the current state
 ```
 
+- **Remote desktop** — use a VNC client or a separate streaming host over the established mesh. See [remote desktop](docs/remote-desktop.md) for Android, macOS Screen Sharing, SSH tunneling and TailRemote.
 - **Open the peer's local web pages** (`localhost:3000` and the like, which only listen on the peer's loopback): `make forward` lists the peer's listening ports over SSH, you pick one or several in fzf (Tab to multi-select), and each shows up on the same `localhost:<port>` here until Ctrl-C. Without fzf, or when you already know the ports: `make forward PORTS="3000 8080"`. A port already in use here is refused. The peer's ports are never opened to the tunnel.
 - **Play or open a file that lives on the peer** (a video, a PDF): `make play FILE=/path/on/peer/demo.mp4` copies it to `state/play/` here and opens it with the default app (`open` on macOS, `xdg-open` on Linux). The file is copied whole before it opens.
 - **Browse the peer's LAN** — its router page, a NAS, printers: `make proxy` opens a SOCKS5 proxy through the peer. See [docs/proxy.md](docs/proxy.md).
@@ -95,6 +97,7 @@ All under [`docs/`](docs/) — see its [index](docs/README.md) for the same list
 | [macos-launchd.md](docs/macos-launchd.md) | macOS boot-time background service |
 | [hub.md](docs/hub.md) | Connect this machine to more than one node (add/remove/list peers) |
 | [state-files.md](docs/state-files.md) | What each `state/` file is, which are secret, what's hand-editable |
+| [remote-desktop.md](docs/remote-desktop.md) | Android peer, VNC over the mesh, and optional streaming hosts |
 | [proxy.md](docs/proxy.md) | Browse the peer's LAN over a SOCKS5 proxy |
 | [troubleshooting.md](docs/troubleshooting.md) | `make start` failures and the peer-side "endpoint unavailable" loop |
 
